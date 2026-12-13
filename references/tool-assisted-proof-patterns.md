@@ -34,7 +34,7 @@ Before a proof-critical call, identify the local claim and assumptions, requeste
 4. Translate the output using the table below. Check a proof-bearing certificate independently, preferably with simpler arithmetic or a different derivation rather than the same search.
 5. Preserve the replay if the argument depends on the computation. On failure, isolate the first invalid step and return to [escalation routing](proof-escalation-protocol.md).
 
-Before scaling an exclusion test, try to construct a witness that passes the filter for the family in question. Replay all constraints the filter enforces, including boundary conditions. A survivor rules out exclusion by that filter alone. For example, `x = 3` passes `x² ≡ 2 (mod 7)`, but `x² = 2` has no integer solution. Identify the missing constraint or strengthen the filter before spending more on the same search.
+**Exclusion filters.** Before scaling a search, verify that every solution in the target family must pass the filter. Try to construct a witness satisfying all retained constraints, including boundary conditions. If one survives, the filter alone cannot exclude the family. To prove existence from that witness, show that it lifts to a solution of the original problem. For example, `x = 3` passes `x² ≡ 2 (mod 7)`, but `x² = 2` has no integer solution.
 
 ## Replayable Computation
 

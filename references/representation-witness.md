@@ -15,11 +15,11 @@ Read when a reduction, lifting, quotient, encoding, or recursive construction ha
 
 For example, represent `x in [-1,1]` by `u,v >= 0`, `u+v <= 1`, `x=u-v`. Every source point lifts via its positive/negative parts, and every target pair recovers an admissible `x`. Thus minimizing `cx` is equivalent to minimizing `c(u-v)` even though the lift is not unique. Dropping `u+v <= 1` changes the represented domain; agreement on sampled objectives does not repair that error.
 
-## Check a continued branch
+## Check what the model preserves
 
-If you extend a recurrence past a stopping condition, prove that the extension agrees with the original path up to the first exit. A failed check at step `K` then gives an upper bound on the exit time. For equality, rule out every earlier exit. For example, start at zero and increment while `x < 5` and `x ≠ 3`. The extension reaches five, but the process stops at three.
+**First exit.** At each step the process reaches, prove that the model and the process agree on whether to stop. If the model triggers a stop at step `K`, the process stops by `K`. To prove it stops exactly at `K`, rule out all earlier stops. For example, start at zero and increment while `x < 5` and `x ≠ 3`. The continuation reaches five, but the process stops at three.
 
-To close a walk, compare its endpoints in the state space required by the claim. In the same example, zero and two have the same parity. The two steps close a walk modulo two. Lifting that walk to a cycle on the integers would require the endpoints themselves to agree.
+**State equivalence.** Can two states with the same representation give different answers to the target question? If so, recover the missing distinction before transferring the conclusion. For example, the walk `0 → 1 → 2` returns to its starting parity. A return to the original state would require the integer endpoints to agree.
 
 ## Use a failed transport to find the object
 
