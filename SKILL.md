@@ -1,6 +1,6 @@
 ---
 name: math-research
-description: "Discover, repair, refute, or structurally simplify mathematical proofs, especially hard or unknown-answer problems in OR/MS, optimization, probability, learning, games, and economic theory. Use when the missing work is a proof mechanism, construction, valid reduction, or global argument. Use math-proof-writing for exposition along an unchanged mathematical route."
+description: "Discover, repair, refute, or structurally simplify mathematical proofs, especially hard or unknown-answer problems in OR/MS, optimization, probability, learning, games, and economic theory. Use when the missing work is a proof mechanism, construction, valid reduction, or global argument. This includes finding a Lean theorem and checking whether it supplies a missing mathematical premise. Use math-proof-writing for exposition along an unchanged mathematical route."
 ---
 
 # Math Research
@@ -28,7 +28,7 @@ Choose the next resource by the missing mathematics:
 | No useful central object | Choose a lens in [proof-idea-generator.md](references/proof-idea-generator.md); formulate one kernel and a decisive falsifier |
 | A complete proof is obscured by calculations or cases | Use [structural-proof-compression.md](references/structural-proof-compression.md); derive a replacement mechanism and identify which old obligations disappear |
 | A reduction, lifting, or new state representation | Prove the map, its admissible image, and the implication back; use [representation-witness.md](references/representation-witness.md) for nontrivial bridges |
-| A likely known premise or transferable proof move | Use [external-proof-pattern-scan.md](references/external-proof-pattern-scan.md); verify the source and assumption match |
+| A likely known premise, missing Lean lemma, or transferable proof move | [Search by statement](references/external-proof-pattern-scan.md#statement-retrieval) and check which proof step the source justifies |
 | The requested answer is an unknown construction, optimum, or solution set | Use [novel-problem-discovery.md](references/novel-problem-discovery.md); separate validity, completeness, optimality, and novelty |
 | Domain-specific guidance | Select the relevant [playbook](references/proof-router.md), not the whole catalog |
 
