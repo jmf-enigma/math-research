@@ -8,6 +8,10 @@ For a claim of novelty or openness, use [full-text frontier evidence](full-text-
 
 Search individual statements when titles and abstracts do not identify the needed result.
 
+For a missing Lean premise, search the project and its pinned dependencies by type first. Resolve ordinary import or naming errors locally. In a related formalization, open the defining `.lean` file. Check visibility, implicit parameters, instances, hypotheses, and conclusion. Compare quantifier order and boundary cases. For example, `∀ i, ∃ x, P i x` leaves a gap when the proof needs one `x` for all `i`.
+
+Give the qualified name. For public code, link to the defining file at the exact commit inspected. Verify that any cited lines cover the declaration in that revision. Identify local edits separately. For direct reuse, test the application against the intended goal with the project's imports and [audit dependencies](lean-formalization-bridge.md) with `#print axioms`. If you only inspected source or ran `#check`, say what remains unverified.
+
 | Service | Useful coverage | Limit |
 | --- | --- | --- |
 | Matlas | Published papers and textbooks | Does not establish recency or completeness |
