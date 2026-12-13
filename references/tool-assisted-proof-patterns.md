@@ -34,6 +34,8 @@ Before a proof-critical call, identify the local claim and assumptions, requeste
 4. Translate the output using the table below. Check a proof-bearing certificate independently, preferably with simpler arithmetic or a different derivation rather than the same search.
 5. Preserve the replay if the argument depends on the computation. On failure, isolate the first invalid step and return to [escalation routing](proof-escalation-protocol.md).
 
+**Exclusion filters.** Before scaling a search, verify that every solution in the target family must pass the filter. Try to construct a witness satisfying all retained constraints, including boundary conditions. If one survives, the filter alone cannot exclude the family. To prove existence from that witness, show that it lifts to a solution of the original problem. For example, `x = 3` passes `x² ≡ 2 (mod 7)`, but `x² = 2` has no integer solution.
+
 ## Replayable Computation
 
 Keep proof-critical code in a project-local `.py`, `.wl`, `.wls`, `.sage`, or `.lean` file. The recorder rejects inline expressions. Probe the backend and record its version before the first proof-critical call in a run: activation failure, timeout, or a nonzero exit—even after printed output—is a process failure.
